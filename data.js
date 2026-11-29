@@ -38,7 +38,6 @@ function mercury(now = Date.now()) {
 function showMercury() {
   const m = mercury();
   const out = document.getElementById("mercury-status");
-
   if (m.retro) {
     out.textContent = `until ${prettyDate(m.current[1])} (${countdown(m.msLeft)} left)`;
   } else if (m.next) {
@@ -50,14 +49,22 @@ function showMercury() {
 
 /* timezone */
 function showSaigon() {
-  const time = new Date().toLocaleTimeString("en-US", {
+  const now = new Date();
+
+  const date = now.toLocaleDateString("en-US", {
     timeZone: "Asia/Ho_Chi_Minh",
-    hour: "numeric",
+    weekday: "long",
+  }).toLowerCase();
+
+  const time = now.toLocaleTimeString("en-US", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
   }).toLowerCase();
 
-  document.getElementById("saigon").textContent = `sài gòn · ${time}`;
+  document.getElementById("saigon").textContent =
+    `sài gòn · ${date} · ${time}`;
 }
 
 /* journal listing */
@@ -87,12 +94,11 @@ while (walker.nextNode()) nodes.push(walker.currentNode);
 
 
 /* spotify activity */
-
 const SPOTIFY_WORKER =
   "https://spotify.monicachauhuynh.workers.dev";
 
 const SPOTIFY_REFRESH_INTERVAL = 60 * 1000;
-const SPOTIFY_MAX_AGE = 8 * 60 * 60 * 1000;
+const SPOTIFY_MAX_AGE = 48 * 60 * 60 * 1000;
 
 /* calculate time since last played */
 function timeAgo(timestamp) {
@@ -103,19 +109,10 @@ function timeAgo(timestamp) {
   if (minutes < 1) {
     return "1m ago";
   }
-
   if (minutes < 60) {
     return `${minutes}m ago`;
   }
-
-  const hours = Math.floor(minutes / 60);
-  const remainingMinutes = minutes % 60;
-
-  if (remainingMinutes === 0) {
-    return `${hours}h ago`;
-  }
-
-  return `${hours}h ${remainingMinutes}m ago`;
+  return `${hours}h ago`;
 }
 
 /* update elapsed time without fetching Spotify again */
@@ -163,25 +160,25 @@ async function showSpotify() {
 
     /* no song found */
     if (!data.title || !data.artist) {
-      label.textContent = "listening";
+      label.textContent = "recently played";
       out.textContent = "no recent activity";
       delete out.dataset.playedAt;
       return;
     }
 
     /* create song link */
+    const songTitle = data.title.split(/[(-]/)[0].trim();
     const link = document.createElement("a");
-
     link.href = data.url || "#";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = `${data.title} · ${data.artist}`;
+    link.textContent = `♫ ${songTitle} · ${data.artist}`;
 
-    out.replaceChildren();
+    out.replaceChildren(link);
 
     /* CASE 1: currently playing */
     if (data.is_playing) {
-      label.textContent = "listening to";
+      label.textContent = "now playing";
 
       out.appendChild(link);
       delete out.dataset.playedAt;
@@ -193,7 +190,7 @@ async function showSpotify() {
     const playedAt = data.played_at || data.last_played_at;
 
     if (!playedAt) {
-      label.textContent = "listening";
+      label.textContent = "recently played";
       out.textContent = "no recent activity";
       delete out.dataset.playedAt;
 
@@ -202,21 +199,20 @@ async function showSpotify() {
 
     const elapsed = Date.now() - new Date(playedAt).getTime();
 
-    /* only show songs played within the last 8 hours */
+    /* only show songs played within the last 48 hours */
     if (
       !Number.isFinite(elapsed) ||
       elapsed < 0 ||
       elapsed > SPOTIFY_MAX_AGE
     ) {
-      label.textContent = "listening";
+      label.textContent = "recently played";
       out.textContent = "no recent activity";
       delete out.dataset.playedAt;
 
       return;
     }
 
-    label.textContent = "listened to";
-
+    label.textContent = "recently played";
     out.dataset.playedAt = playedAt;
 
     const age = document.createElement("span");
@@ -236,9 +232,9 @@ async function showSpotify() {
 
 /* on page load */
 showMercury();
-setInterval(showMercury, 1000);   
-showSaigon();                    
-setInterval(showSaigon, 1000);   
+setInterval(showMercury, 1000);
+showSaigon();
+setInterval(showSaigon, 1000);
 showSpotify();
 setInterval(showSpotify, SPOTIFY_REFRESH_INTERVAL);
 setInterval(updateSpotifyAge, 60000);
@@ -248,31 +244,3 @@ nodes.forEach((node) => {
     (match, key) => content[key] ?? match
   );
 });
-
-/* tarot reading 
-let tarotLoading = false;
-async function loadTarot() {
-  if (tarotLoading) return; // ignore re-opens while a pull is in progress
-  tarotLoading = true;
-  const out = document.getElementById("tarot-result");
-  const meaningEl = document.getElementById("tarot-meaning");
-  out.textContent = "⟢ shuffling the cards…";
-  try {
-    const res = await fetch("https://tarotapi.dev/api/v1/cards/random?n=1");
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    const card = data.cards[0];
-    const reversed = Math.random() < 0.5;
-    out.textContent = reversed ? `⟢ you pulled ${card.name} (reversed) for today.` : `⟢ you pulled ${card.name} for today.`;
-    meaningEl.textContent = reversed ? card.meaning_rev : card.meaning_up;
-  } catch (err) {
-    console.warn("tarot api failed:", err);
-    out.textContent = "the cards are quiet right now. ask again later.";
-  } finally {
-    tarotLoading = false;
-  }
-}
-const tarotBox = document.getElementById("tarot");
-tarotBox.addEventListener("toggle", () => {
-  if (tarotBox.open) loadTarot();   // runs on every open
-});*/
