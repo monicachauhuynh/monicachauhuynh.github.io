@@ -70,20 +70,28 @@ function showSaigon() {
 /* journal listing */
 const container = document.getElementById("journal");
 const entries = [...journal].sort((a, b) => b.date.localeCompare(a.date));
+
 entries.forEach((entry) => {
   const details = document.createElement("details");
   const summary = document.createElement("summary");
+
   const time = document.createElement("time");
   time.dateTime = entry.date;
   time.className = "muted";
   time.textContent = entry.date.replaceAll("-", " · ");
-  summary.append(time, " " + entry.title);
+
+  const title = document.createElement("p");
+  title.textContent = entry.title;
+
+  summary.append(time, title);
   details.append(summary);
+
   entry.body.split("\n\n").forEach((text) => {
     const p = document.createElement("p");
     p.textContent = text;
     details.append(p);
   });
+
   container.append(details);
 });
 

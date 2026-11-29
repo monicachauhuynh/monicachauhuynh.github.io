@@ -5,16 +5,6 @@
     --size: 11px;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) body {
-        cursor: url("/assets/cursor-dark.png") 16 16, auto;
-    }
-}
-
-:root[data-theme="dark"] body {
-    cursor: url("/assets/cursor-dark.png") 16 16, auto;
-}
-
 :root[data-theme="light"] {
     --bg: #fefefe;
     --fg: #202020;
@@ -114,6 +104,14 @@ ul {
     gap: 0;
 }
 
+.links a::after {
+    content: " ↗";
+    display: inline-block;
+    margin-left: 0.4em;
+    text-decoration: none;
+}
+
+
 footer {
     margin-top: 2rem;
     color: var(--muted);
@@ -136,10 +134,20 @@ footer {
 }
 
 .accordion summary p:last-child {
+    text-decoration: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     max-width: 60vw;
     margin-left: auto;
     text-align: right;
     overflow-wrap: anywhere;
+}
+
+.accordion summary p:last-child::after {
+    content: " ↗";
+    display: inline-block;
+    margin-left: 0.4em;
+    text-decoration: none;
 }
 
 .accordion summary:hover {
