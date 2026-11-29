@@ -107,10 +107,11 @@ ul {
 }
 
 .links a::after {
-    content: "\2197";
+    content: "\2197\FE0E";
     display: inline-block;
     margin-left: 0.4em;
     text-decoration: none;
+    font-variant-emoji: text;
 }
 
 
@@ -146,10 +147,11 @@ footer {
 }
 
 .accordion summary p:last-child::after {
-    content: "\2197";
+    content: "\2197\FE0E";
     display: inline-block;
     margin-left: 0.4em;
     text-decoration: none;
+    font-variant-emoji: text;
 }
 
 .accordion summary:hover {
