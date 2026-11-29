@@ -112,7 +112,9 @@ ul {
     margin-left: 0.4em;
     text-decoration: none;
     font-variant-emoji: text;
-    font-size: .5rem;
+    font-size: .6rem;
+    vertical-align: top;
+    transform: translateY(-0.02em);
 }
 
 
@@ -153,7 +155,9 @@ footer {
     margin-left: 0.4em;
     text-decoration: none;
     font-variant-emoji: text;
-    font-size: .5rem;
+    font-size: .6rem;
+    vertical-align: top;
+    transform: translateY(-0.02em);
 }
 
 .accordion summary:hover {
