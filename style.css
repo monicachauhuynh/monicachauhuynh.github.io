@@ -105,7 +105,7 @@ ul {
 }
 
 .links a::after {
-    content: " ↗";
+    content: "\2197";
     display: inline-block;
     margin-left: 0.4em;
     text-decoration: none;
@@ -144,7 +144,7 @@ footer {
 }
 
 .accordion summary p:last-child::after {
-    content: " ↗";
+    content: "\2197";
     display: inline-block;
     margin-left: 0.4em;
     text-decoration: none;
