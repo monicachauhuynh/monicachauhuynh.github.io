@@ -106,17 +106,6 @@ ul {
     gap: 0;
 }
 
-.links a::after {
-    content: "\2197\FE0E";
-    display: inline-block;
-    margin-left: 0.4em;
-    text-decoration: none;
-    font-variant-emoji: text;
-    font-size: .6rem;
-    vertical-align: top;
-    transform: translateY(-0.02em);
-}
-
 
 footer {
     margin-top: 2rem;
@@ -147,17 +136,6 @@ footer {
     margin-left: auto;
     text-align: right;
     overflow-wrap: anywhere;
-}
-
-.accordion summary p:last-child::after {
-    content: "\2197\FE0E";
-    display: inline-block;
-    margin-left: 0.4em;
-    text-decoration: none;
-    font-variant-emoji: text;
-    font-size: .6rem;
-    vertical-align: top;
-    transform: translateY(-0.02em);
 }
 
 .accordion summary:hover {
