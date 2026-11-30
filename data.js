@@ -282,6 +282,106 @@ async function showSpotify() {
   }
 }
 
+/* fetch my are.na bookmarks */
+
+const channelSlug = "genuine-curiosity-will-always-beat-performative-intellectualism";
+
+const bookmarksContainer = document.getElementById("arena-bookmarks");
+const bookmarkingStatus = document.getElementById("bookmarking-status");
+
+function getAge(date) {
+    const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
+
+    if (!Number.isFinite(seconds) || seconds < 0) return "just now";
+
+    const units = [
+        ["y", 31536000],
+        ["mo", 2592000],
+        ["w", 604800],
+        ["d", 86400],
+        ["h", 3600],
+        ["m", 60]
+    ];
+
+    for (const [label, value] of units) {
+        const amount = Math.floor(seconds / value);
+        if (amount >= 1) return `${amount}${label} ago`;
+    }
+
+    return "just now";
+}
+
+async function showBookmarks() {
+    try {
+        const response = await fetch(
+            `https://api.are.na/v3/channels/${channelSlug}/contents?per=100&sort=created_at_desc`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Are.na API error: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        // Sort by when the block was added to the channel
+        const bookmarks = result.data
+            .filter(block => block.base_type === "Block")
+            .sort((a, b) => {
+                const dateA = new Date(
+                    a.connection?.connected_at || a.created_at
+                );
+                const dateB = new Date(
+                    b.connection?.connected_at || b.created_at
+                );
+
+                return dateB - dateA;
+            });
+
+        bookmarksContainer.replaceChildren();
+
+        // Display all bookmarks
+        bookmarks.forEach(block => {
+            const item = document.createElement("p");
+            item.className = "bookmark-item";
+
+            const link = document.createElement("a");
+            link.href = `https://www.are.na/block/${block.id}`;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = block.title || "untitled";
+
+            item.appendChild(link);
+            bookmarksContainer.appendChild(item);
+        });
+
+        // Display latest bookmark in the accordion summary
+        if (bookmarks.length > 0) {
+            const latest = bookmarks[0];
+
+            const title = latest.title || "untitled";
+            const author =
+                latest.connection?.connected_by?.name ||
+                latest.user?.name ||
+                "unknown";
+
+            const date =
+                latest.connection?.connected_at ||
+                latest.created_at;
+
+            bookmarkingStatus.textContent =
+                `${title} · ${getAge(date)}`;
+
+        } else {
+            bookmarkingStatus.textContent = "no bookmarks yet";
+        }
+
+    } catch (error) {
+        console.error("Are.na error:", error);
+        bookmarkingStatus.textContent = "unable to load bookmarks";
+    }
+}
+
+
 /* on page load */
 showMercury();
 setInterval(showMercury, 1000);
@@ -290,6 +390,7 @@ setInterval(showSaigon, 1000);
 showSpotify();
 setInterval(showSpotify, SPOTIFY_REFRESH_INTERVAL);
 setInterval(updateSpotifyAge, SPOTIFY_REFRESH_INTERVAL);
+showBookmarks();
 nodes.forEach((node) => {
   node.textContent = node.textContent.replace(
     /\{\{\s*(\w+)\s*\}\}/g,
