@@ -100,143 +100,187 @@ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 const nodes = [];
 while (walker.nextNode()) nodes.push(walker.currentNode);
 
-
 /* spotify activity */
 const SPOTIFY_WORKER =
   "https://spotify.monicachauhuynh.workers.dev";
 
 const SPOTIFY_REFRESH_INTERVAL = 60 * 1000;
 const SPOTIFY_MAX_AGE = 48 * 60 * 60 * 1000;
+const SPOTIFY_CACHE_KEY = "spotify_last_activity";
 
 /* calculate time since last played */
 function timeAgo(timestamp) {
-  const elapsed = Math.max(0, Date.now() - new Date(timestamp).getTime());
-
+  const elapsed = Math.max(
+    0,
+    Date.now() - new Date(timestamp).getTime()
+  );
   const minutes = Math.floor(elapsed / 60000);
-
-  if (minutes < 1) {
-    return "1m ago";
-  }
-  if (minutes < 60) {
-    return `${minutes}m ago`;
-  }
+  if (minutes < 1) return "1m ago";
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
   return `${hours}h ago`;
+}
+
+/* save last known song */
+function saveSpotifyCache(data) {
+  try {
+    localStorage.setItem(
+      SPOTIFY_CACHE_KEY,
+      JSON.stringify(data)
+    );
+  } catch (error) {
+    console.error("Spotify cache error:", error);
+  }
+}
+
+/* retrieve cached song */
+function getSpotifyCache() {
+  try {
+    const cached = localStorage.getItem(SPOTIFY_CACHE_KEY);
+    if (!cached) return null;
+    const data = JSON.parse(cached);
+    const elapsed = Date.now() - new Date(data.playedAt).getTime();
+    if (
+      !Number.isFinite(elapsed) ||
+      elapsed < 0 ||
+      elapsed > SPOTIFY_MAX_AGE
+    ) {
+      localStorage.removeItem(SPOTIFY_CACHE_KEY);
+      return null;
+    }
+    return data;
+  } catch (error) {
+    return null;
+  }
+}
+
+/* display cached song */
+function showSpotifyCache() {
+  const label = document.getElementById("spotify-label");
+  const out = document.getElementById("spotify-status");
+  if (!label || !out) return;
+  const cached = getSpotifyCache();
+  if (!cached) {
+    label.textContent = "spotify";
+    out.textContent = "unavailable right now";
+    return;
+  }
+
+  const songTitle = cached.title;
+  const link = document.createElement("a");
+  link.href = cached.url || "#";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = `♫ ${songTitle} · ${cached.artist}`;
+
+  const age = document.createElement("span");
+  age.className = "spotify-age";
+  age.textContent = ` · ${timeAgo(cached.playedAt)}`;
+
+  label.textContent = "recently played";
+
+  out.replaceChildren(link, age);
+  out.dataset.playedAt = cached.playedAt;
 }
 
 /* update elapsed time without fetching Spotify again */
 function updateSpotifyAge() {
   const out = document.getElementById("spotify-status");
+  if (!out) return;
+  const cached = getSpotifyCache();
 
-  if (!out || !out.dataset.playedAt) return;
-
-  const playedAt = out.dataset.playedAt;
-  const elapsed = Date.now() - new Date(playedAt).getTime();
-
-  if (elapsed > SPOTIFY_MAX_AGE) {
-    const label = document.getElementById("spotify-label");
-
-    label.textContent = "listening";
-    out.textContent = "no recent activity";
+  if (!cached) {
     delete out.dataset.playedAt;
-
     return;
   }
 
   const age = out.querySelector(".spotify-age");
 
   if (age) {
-    age.textContent = ` · ${timeAgo(playedAt)}`;
+    age.textContent = ` · ${timeAgo(cached.playedAt)}`;
   }
 }
 
-/* get Spotify activity */
+/* get spotify activity */
 async function showSpotify() {
   const label = document.getElementById("spotify-label");
   const out = document.getElementById("spotify-status");
 
   if (!label || !out) return;
-
   try {
     const response = await fetch(`${SPOTIFY_WORKER}/now`);
+
+    if (!response.ok) {
+      throw new Error("Spotify request failed");
+    }
+
     const data = await response.json();
 
-    if (!response.ok || data.error) {
-      label.textContent = "spotify";
-      out.textContent = "unavailable right now";
-      return;
+    if (data.error) {
+      throw new Error(data.error);
     }
 
     /* no song found */
     if (!data.title || !data.artist) {
-      label.textContent = "recently played";
-      out.textContent = "no recent activity";
-      delete out.dataset.playedAt;
+      showSpotifyCache();
       return;
     }
 
-    /* create song link */
+    /* determine playback timestamp */
+    const playedAt =
+      data.played_at ||
+      data.last_played_at ||
+      (data.is_playing ? new Date().toISOString() : null);
+
+    /* create song data */
     const songTitle = data.title.split(/[(-]/)[0].trim();
-    const link = document.createElement("a");
-    link.href = data.url || "#";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = `♫ ${songTitle} · ${data.artist}`;
+    const cached = {
+      title: songTitle,
+      artist: data.artist,
+      url: data.url || "#",
+      playedAt: playedAt
+    };
 
-    out.replaceChildren(link);
-
-    /* CASE 1: currently playing */
+    /* case 1: currently playing */
     if (data.is_playing) {
       label.textContent = "now playing";
 
-      out.appendChild(link);
+      const link = document.createElement("a");
+      link.href = cached.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = `♫ ${cached.title} · ${cached.artist}`;
+
+      out.replaceChildren(link);
       delete out.dataset.playedAt;
 
+      /* remember the last known song */
+      saveSpotifyCache(cached);
       return;
     }
 
-    /* CASE 2: not playing — show last played song */
-    const playedAt = data.played_at || data.last_played_at;
-
+    /* case 2: not playing */
     if (!playedAt) {
-      label.textContent = "recently played";
-      out.textContent = "no recent activity";
-      delete out.dataset.playedAt;
-
+      showSpotifyCache();
       return;
     }
-
     const elapsed = Date.now() - new Date(playedAt).getTime();
-
-    /* only show songs played within the last 48 hours */
     if (
       !Number.isFinite(elapsed) ||
       elapsed < 0 ||
       elapsed > SPOTIFY_MAX_AGE
     ) {
-      label.textContent = "recently played";
-      out.textContent = "no recent activity";
-      delete out.dataset.playedAt;
-
+      showSpotifyCache();
       return;
     }
-
-    label.textContent = "recently played";
-    out.dataset.playedAt = playedAt;
-
-    const age = document.createElement("span");
-    age.className = "spotify-age";
-    age.textContent = ` · ${timeAgo(playedAt)}`;
-
-    out.append(link, age);
+    saveSpotifyCache(cached);
+    showSpotifyCache();
 
   } catch (error) {
     console.error("Spotify error:", error);
-
-    label.textContent = "spotify";
-    out.textContent = "unavailable right now";
+    showSpotifyCache();
   }
 }
-
 
 /* on page load */
 showMercury();
@@ -245,7 +289,7 @@ showSaigon();
 setInterval(showSaigon, 1000);
 showSpotify();
 setInterval(showSpotify, SPOTIFY_REFRESH_INTERVAL);
-setInterval(updateSpotifyAge, 60000);
+setInterval(updateSpotifyAge, SPOTIFY_REFRESH_INTERVAL);
 nodes.forEach((node) => {
   node.textContent = node.textContent.replace(
     /\{\{\s*(\w+)\s*\}\}/g,
