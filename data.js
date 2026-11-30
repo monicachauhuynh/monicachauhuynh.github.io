@@ -177,7 +177,7 @@ function showSpotifyCache() {
   age.className = "spotify-age";
   age.textContent = ` · ${timeAgo(cached.playedAt)}`;
 
-  label.textContent = "recently played";
+  label.textContent = "listening";
 
   out.replaceChildren(link, age);
   out.dataset.playedAt = cached.playedAt;
@@ -291,30 +291,30 @@ const bookmarkingStatus = document.getElementById("bookmarking-status");
 /* calculate bookmark age */
 
 function getAge(date) {
-    const seconds = Math.floor(
-        (Date.now() - new Date(date).getTime()) / 1000
-    );
+  const seconds = Math.floor(
+    (Date.now() - new Date(date).getTime()) / 1000
+  );
 
-    if (!Number.isFinite(seconds) || seconds < 0) return "just now";
+  if (!Number.isFinite(seconds) || seconds < 0) return "just now";
 
-    const units = [
-        ["y", 31536000],
-        ["mo", 2592000],
-        ["w", 604800],
-        ["d", 86400],
-        ["h", 3600],
-        ["m", 60]
-    ];
+  const units = [
+    ["y", 31536000],
+    ["mo", 2592000],
+    ["w", 604800],
+    ["d", 86400],
+    ["h", 3600],
+    ["m", 60]
+  ];
 
-    for (const [label, value] of units) {
-        const amount = Math.floor(seconds / value);
+  for (const [label, value] of units) {
+    const amount = Math.floor(seconds / value);
 
-        if (amount >= 1) {
-            return `${amount}${label} ago`;
-        }
+    if (amount >= 1) {
+      return `${amount}${label} ago`;
     }
+  }
 
-    return "just now";
+  return "just now";
 }
 
 async function showBookmarks() {
@@ -345,13 +345,22 @@ async function showBookmarks() {
       bookmarksContainer.dataset.signature = newSignature;
       bookmarksContainer.replaceChildren();
 
+
       bookmarks.forEach(block => {
         const item = document.createElement("p");
         item.className = "bookmark-item";
-        item.textContent = block.title || "untitled";
 
+        const link = document.createElement("a");
+
+        link.href = `https://www.are.na/block/${block.id}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = block.title || "untitled";
+
+        item.appendChild(link);
         bookmarksContainer.appendChild(item);
       });
+
     }
 
     // Update latest bookmark in summary

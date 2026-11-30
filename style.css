@@ -2,7 +2,7 @@
     --bg: #fefefe;
     --fg: #202020;
     --muted: #bdbdbd;
-    --size: 10.5px;
+    --size: 10px;
 }
 
 :root[data-theme="light"] {
@@ -130,8 +130,7 @@ footer {
 
 .accordion summary p:last-child {
     text-decoration: none;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    text-underline-offset: 2px;
     margin-left: auto;
     text-align: right;
     overflow-wrap: anywhere;
@@ -153,6 +152,16 @@ footer {
 
 .accordion details p {
     margin: 0;
+}
+
+#arena-bookmarks {
+    text-align: left;
+    line-height: 1.33;
+}
+
+#arena-bookmarks .bookmark-item {
+    margin-top: .1rem;
+    margin-bottom: .5rem;
 }
 
 @media (max-width: 768px) {
