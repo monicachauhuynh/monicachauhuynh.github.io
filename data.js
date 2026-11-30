@@ -317,6 +317,7 @@ function getAge(date) {
   return "just now";
 }
 
+
 async function showBookmarks() {
   try {
     const response = await fetch(
@@ -334,45 +335,44 @@ async function showBookmarks() {
       block => block.base_type === "Block"
     );
 
-    // Create a simple signature to detect changes
     const newSignature = bookmarks
       .map(block => `${block.id}:${block.title}`)
       .join("|");
 
-    // Only update the list if something changed
     if (newSignature !== bookmarksContainer.dataset.signature) {
-
       bookmarksContainer.dataset.signature = newSignature;
       bookmarksContainer.replaceChildren();
-
-
       bookmarks.forEach(block => {
-        const item = document.createElement("p");
+        const item = document.createElement("div");
         item.className = "bookmark-item";
-
+        const parts = (block.title || "untitled").split(" · ");
+        const titleText = parts.shift();
+        const authorName = parts.join(" · ");
         const link = document.createElement("a");
-
-        link.href = `https://www.are.na/block/${block.id}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = block.title || "untitled";
-
+        link.className = "bookmark-link";
+        const url = block.source && block.source.url;
+        if (url) {
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        const author = document.createElement("span");
+        author.className = "bookmark-author";
+        author.textContent = `⤷ ${authorName}`;
+        const title = document.createElement("span");
+        title.className = "bookmark-title";
+        title.textContent = titleText;
+        link.append(author, title);
         item.appendChild(link);
         bookmarksContainer.appendChild(item);
-      });
 
+      });
     }
 
-    // Update latest bookmark in summary
     if (bookmarks.length > 0) {
       const latest = bookmarks[0];
 
       const title = latest.title || "untitled";
-      const author =
-        latest.connection?.connected_by?.name ||
-        latest.user?.name ||
-        "unknown";
-
       const date =
         latest.connection?.connected_at ||
         latest.created_at;
@@ -386,6 +386,7 @@ async function showBookmarks() {
     bookmarkingStatus.textContent = "unable to update bookmarks";
   }
 }
+
 
 
 /* on page load */

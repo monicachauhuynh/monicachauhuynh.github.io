@@ -154,15 +154,45 @@ footer {
     margin: 0;
 }
 
+
 #arena-bookmarks {
     text-align: left;
     line-height: 1.33;
 }
 
-#arena-bookmarks .bookmark-item {
-    margin-top: .1rem;
-    margin-bottom: .5rem;
+.bookmark-item {
+    margin: .1rem 0;
 }
+
+.bookmark-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    width: 100%;
+    padding: .1rem 0;
+}
+
+.bookmark-author {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.bookmark-title {
+    margin-left: auto;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.bookmark-link:hover {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.bookmark-link:hover .bookmark-author {
+    color: var(--bg);
+}
+
 
 @media (max-width: 768px) {
     main {
