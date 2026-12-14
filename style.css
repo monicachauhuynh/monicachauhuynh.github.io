@@ -2,7 +2,7 @@
     --bg: #fefefe;
     --fg: #202020;
     --muted: #bdbdbd;
-    --size: 12px;
+    --size: 13px;
 }
 
 :root[data-theme="light"] {
@@ -21,7 +21,7 @@ html {
 
 body {
     color: var(--fg);
-    font-family: "Archivo", Times, serif;
+    font-family: "Arimo", Times, serif;
     font-weight: 400;
     font-size: var(--size);
     -webkit-font-smoothing: antialiased;

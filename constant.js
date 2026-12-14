@@ -6,6 +6,25 @@ const content = {
     html: "the making of this site is an attempt to anchor myself amidst all the data and the noise. html is forgiving; the site would still run even if code is missing or running into error. through making this i find myself. long live the handmade web."
 }
 
+const wikipedia = [
+    { date: "2026-12-13", url: "https://en.wikipedia.org/wiki/For_Us,_the_Living", title: "heritage check system" },
+    { date: "2026-09-22", url: "https://en.wikipedia.org/wiki/Nathan_Fielder" },
+    { date: "2026-08-28", url: "https://en.wikipedia.org/wiki/Freeware" },
+    { date: "2026-07-20", url: "https://en.wikipedia.org/wiki/Circe" },
+    { date: "2026-07-09", url: "https://en.wikipedia.org/wiki/Solarpunk" },
+    { date: "2026-06-20", url: "https://en.wikipedia.org/wiki/Witch_window" },
+    { date: "2026-06-19", url: "https://en.wikipedia.org/wiki/Tiger%27s_eye" },
+    { date: "2026-05-26", url: "https://en.wikipedia.org/wiki/Luminogram" },
+    { date: "2026-05-15", url: "https://en.wikipedia.org/wiki/Cupid_and_Psyche" },
+    { date: "2026-04-13", url: "https://en.wikipedia.org/wiki/Copyleft" },
+    { date: "2026-04-10", url: "https://en.wikipedia.org/wiki/Glass_delusion" },
+    { date: "2026-02-10", url: "https://vi.wikipedia.org/wiki/B%C3%A1nh_phu_th%C3%AA" },
+    { date: "2025-12-01", url: "https://en.wikipedia.org/wiki/Bitch_Wars" },
+    { date: "2025-12-28", url: "https://en.wikipedia.org/wiki/Mount_Kailash" },
+    { date: "2025-10-31", url: "https://vi.wikipedia.org/wiki/Quan_h%E1%BB%8D" },
+    { date: "2025-07-17", url: "https://en.wikipedia.org/wiki/List_of_fictional_catpeople" },
+];
+
 const journal = [
     {
         date: "2026-11-23",

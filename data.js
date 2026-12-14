@@ -389,6 +389,56 @@ async function showBookmarks() {
 
 
 
+/* wikipedia-ing log */
+const wikiContainer = document.getElementById("wikipedia-log");
+const wikiStatus = document.getElementById("wikipedia-status");
+
+function wikiTitle(entry) {
+  if (entry.title) return entry.title;
+  try {
+    const slug = new URL(entry.url).pathname.split("/").pop();
+    return decodeURIComponent(slug).replaceAll("_", " ");
+  } catch (error) {
+    return entry.url;
+  }
+}
+
+function showWikipedia() {
+  const items = [...wikipedia].sort((a, b) => b.date.localeCompare(a.date));
+
+  if (items.length === 0) {
+    wikiStatus.textContent = "nothing logged yet";
+    return;
+  }
+
+  items.forEach((entry) => {
+    const item = document.createElement("div");
+    item.className = "bookmark-item";
+
+    const link = document.createElement("a");
+    link.className = "bookmark-link";
+    link.href = entry.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const date = document.createElement("span");
+    date.className = "bookmark-author";
+    date.textContent = `⤷ wikipedia`;
+
+    const title = document.createElement("span");
+    title.className = "bookmark-title";
+    title.textContent = wikiTitle(entry);
+
+    link.append(date, title);
+    item.append(link);
+    wikiContainer.append(item);
+  });
+
+  wikiStatus.textContent = `${wikiTitle(items[0])} · ${getAge(items[0].date)}`;
+}
+
+
+
 /* on page load */
 showMercury();
 setInterval(showMercury, 1000);
@@ -399,6 +449,7 @@ setInterval(showSpotify, SPOTIFY_REFRESH_INTERVAL);
 setInterval(updateSpotifyAge, SPOTIFY_REFRESH_INTERVAL);
 showBookmarks();
 setInterval(showBookmarks, 60 * 1000);
+showWikipedia();
 nodes.forEach((node) => {
   node.textContent = node.textContent.replace(
     /\{\{\s*(\w+)\s*\}\}/g,
