@@ -72,11 +72,6 @@ const journal = [
         body: "mùi nhang, mùi tết, mùi giò gân, mùi khu chợ cũ, mùi nồi bún măng chưa chan, mùi cơn mưa phùn phủ xuống phố phường, mùi mấy cái áo dài mới ủi, mùi cơm tấm đêm, mùi hương trên vai áo của tất cả những tình yêu đã qua. mùi cất bao nhiêu nguồn cội cũng bao nhiêu là mình.",
     },
     {
-        date: "2025-12-29",
-        title: "that the powerful play goes on",
-        body: "and you might contribute a verse. i mean how good is dead poets society. this city is singing a song i can hear. i can see others that also hear it. i have my pencil.",
-    },
-    {
         date: "2025-10-04",
         title: "partings",
         body: "partings are lifelines, although they never feel like that in the moment. some things run their course, some things outlast. i've come to love that slam performance by phil kaye and sarah kay all these years. emily king and erich fromm have said it all about love with abandon. to part is to live on.",

@@ -2,7 +2,7 @@
     --bg: #fefefe;
     --fg: #202020;
     --muted: #bdbdbd;
-    --size: 13px;
+    --size: 11.5px;
 }
 
 :root[data-theme="light"] {
