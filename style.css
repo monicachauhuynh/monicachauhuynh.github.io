@@ -2,7 +2,7 @@
     --bg: #fefefe;
     --fg: #202020;
     --muted: #bdbdbd;
-    --size: 10px;
+    --size: 12px;
 }
 
 :root[data-theme="light"] {
@@ -21,11 +21,11 @@ html {
 
 body {
     color: var(--fg);
-    font-family: "Roboto Mono", Times, serif;
+    font-family: "Archivo", Times, serif;
     font-weight: 400;
     font-size: var(--size);
     -webkit-font-smoothing: antialiased;
-    text-transform: uppercase;
+    text-transform: lowercase;
     cursor: url("/assets/cursor-light.png") 16 16, auto;
     font-variant-emoji: text;
     font-feature-settings: normal;
