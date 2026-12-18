@@ -214,3 +214,115 @@ footer {
         padding: .05rem 0rem .05rem;
     }
 }
+
+.sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(71, 71, 71, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility 0s linear .25s;
+}
+
+.sheet-backdrop.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .25s ease;
+}
+
+.sheet {
+    display: none;
+}
+
+details[open]>.sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 11;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 33rem;
+    max-height: 33vh;
+    max-height: 33svh;
+    margin: 0 auto;
+    padding: 0 1rem 1rem;
+    background: var(--bg);
+    outline: none;
+}
+
+.sheet::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.8px;
+    background: repeating-linear-gradient(to right,
+            var(--muted) 0 6px,
+            transparent 6px 10px);
+}
+
+.sheet-bar {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.4rem 0 .75rem;
+    touch-action: none;
+}
+
+.sheet-bar::before {
+    content: "";
+    position: absolute;
+    top: .5rem;
+    left: 50%;
+    width: 2rem;
+    height: 2px;
+    margin-left: -1rem;
+    background: var(--muted);
+}
+
+.sheet-close {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.sheet-close:hover {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    line-height: 1.33;
+}
+
+.sheet-body>p {
+    margin: 0;
+}
+
+main {
+    transition: color .25s ease;
+}
+
+html.sheet-open main {
+    color: var(--fg);
+}
+
+html.sheet-open main .sheet {
+    color: var(--fg);
+}
