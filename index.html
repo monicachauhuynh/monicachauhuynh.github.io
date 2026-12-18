@@ -9,9 +9,10 @@
     <title>monica · châu · huỳnh</title>
     <meta name="description" content="by monica huynh">
     <link rel="stylesheet" href="style.css">
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -19,9 +20,6 @@
 
         <!-- <button id="theme-toggle" class="theme-toggle" type="button"></button> -->
 
-        <div class="muted">ツ click/tap to expand</div>
-
-        <h2></h2>
         <div class="accordion">
             <details>
                 <summary>
@@ -46,6 +44,13 @@
             </details>
             <details>
                 <summary>
+                    <p class="muted" id="drinking-label">sipping and nibbling</p>
+                    <p id="drinking-status">loading drinks...</p>
+                </summary>
+                <div id="drinking-log" class="accordion"></div>
+            </details>
+            <details>
+                <summary>
                     <p class="muted" id="bookmarking-label">
                         bookmarking
                     </p>
@@ -65,6 +70,13 @@
             </details>
             <details>
                 <summary>
+                    <p class="muted" id="journal-label">journaling</p>
+                    <p id="journal-status">loading journal...</p>
+                </summary>
+                <div id="journal" class="accordion"></div>
+            </details>
+            <details>
+                <summary>
                     <p class="muted" id="spotify-label">
                         listening to
                     </p>
@@ -76,11 +88,8 @@
                 <p></p>
             </details>
         </div>
-
-        <h2>journal log</h2>
-        <div class="accordion" id="journal"></div>
-
-        <h2>elsewhere</h2>
+        
+        <br>
         <div class="links">
             <a href="https://are.na/monica-huynh" target="_blank">are.na</a>
             <a href="https://cabinofmonica.substack.com" target="_blank">substack</a>
@@ -96,7 +105,7 @@
         <div class="accordion">
             <details>
                 <summary>
-                    <p class="muted">coded in pure, raw html</p>
+                    <p class="muted">in pure, raw html</p>
                     <p id="mercury-status">© 2026 monica huynh</p>
                 </summary>
                 <p>{{ html }}</p>

@@ -102,3 +102,25 @@ const journal = [
         body: "những chồi non, những bè lau, những ngón tay chỉ trăng, những kinh kì, những thành trì tâm linh mình níu lại trong tay chỉ vừa một nắm lá. những cái tôi khiêm nhường hay vĩ đại cũng không khác gì nhau. những ngày mưa ướt đầm hay cơn nắng giòn cuối cùng của mùa hè vương mãi gót chân, tự do hay thương yêu, vị kỉ hay dâng hiến, bên trong hay bên ngoài có khi cũng chỉ là một. trong cái thường thường mình biết mình được tự do. mỗi lần gọi ra sự thật là một lần hành thiền. 'tôi vẫn sống thiết tha dù hôm nay chỉ còn / còn vừa đủ một hơi để thở' (thanh tâm tuyền)."
     }
 ];
+
+/* recently fav drinks (placeholders for all but the first: replace with your own) */
+const drinks = [
+    { date: "2026-12-15", name: "ginger latte", cafe: "gateau de blanc", maps: "https://share.google/woOOUuocHqhs36BF8" },
+    { date: "2026-12-09", name: "sourdough egg tart", cafe: "every half", maps: "https://share.google/Tob59JrgmmNSNUFTR" },
+    { date: "2026-12-02", name: "da lat sunset", cafe: "soo kafe", maps: "https://share.google/YjRgPOesl7bkcUA2i" },
+    { date: "2026-12-02", name: "iced latte rich & bold blend", cafe: "sipply", maps: "https://share.google/nqIjMLJv7W7MX204I" },
+    { date: "2026-12-02", name: "cà phê sữa ghé", cafe: "ghé", maps: "https://share.google/nqaFEsDHeI8MxGOug" },
+    { date: "2026-12-02", name: "thạch sen nhãn", cafe: "hiển khánh", maps: "https://share.google/e19sctuuEHmGFd3jV" },
+    { date: "2026-12-02", name: "cheese soft serve", cafe: "hokkaido baked cheese tart", maps: "https://share.google/r6xQnBFwqWAYZ17WR" },
+    { date: "2026-12-02", name: "bản nâu", cafe: "bản cà phê", maps: "https://share.google/8QF346pyRYReM9uL0" },
+    { date: "2026-12-02", name: "caramel cookie crumble milk tea", cafe: "cheho tea", maps: "https://share.google/pkTXLbTOhMyLyQDvN" },
+    { date: "2026-12-02", name: "jasmine green milk tea", cafe: "guanyin oolong tea house", maps: "https://share.google/dhdn22fVpiUm1Ue7u" },
+    { date: "2026-12-02", name: "honeycombee", cafe: "manuka.mee", maps: "https://share.google/79vvvsbXtTEUeVJCX" },
+    { date: "2026-12-02", name: "chè tàu hũ caramen", cafe: "ngọc thạch", maps: "https://share.google/fmMN6qkbxAygwYgG3" },
+    { date: "2026-12-02", name: "john mayer", cafe: "bluish records", maps: "https://share.google/nu4HDU9urYZiynQ0U" },
+    { date: "2026-12-02", name: "coconut coffee", cafe: "là việt", maps: "https://share.google/LJgfCdDqa6EDCHh3H" },
+    { date: "2026-12-02", name: "katina", cafe: "thaiyen cafe", maps: "https://share.google/2gLKr0GVlL1QRDzZc" },
+    { date: "2026-12-02", name: "cà phê bê đê", cafe: "reading cabin", maps: "https://share.google/3MfKdv7Eesp7vtfaH" },
+    { date: "2026-12-02", name: "lục trà sữa", cafe: "viên viên", maps: "https://share.google/GwZQexP4BcmfHQpDs" },
+    { date: "2026-12-02", name: "nâu tonkin", cafe: "tonkin egg coffee", maps: "https://share.google/BA5cZFgJBwHCkjlC8" },
+];

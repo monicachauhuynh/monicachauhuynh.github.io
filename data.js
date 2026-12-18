@@ -70,6 +70,10 @@ function showSaigon() {
 /* journal listing */
 const container = document.getElementById("journal");
 const entries = [...journal].sort((a, b) => b.date.localeCompare(a.date));
+const journalStatus = document.getElementById("journal-status");
+journalStatus.textContent = entries.length
+  ? `${entries[0].title} · ${getAge(entries[0].date)}`
+  : "nothing written yet";
 
 entries.forEach((entry) => {
   const details = document.createElement("details");
@@ -283,13 +287,11 @@ async function showSpotify() {
 }
 
 /* fetch and auto-update my are.na bookmarks */
-
 const channelSlug = "genuine-curiosity-will-always-beat-performative-intellectualism";
 const bookmarksContainer = document.getElementById("arena-bookmarks");
 const bookmarkingStatus = document.getElementById("bookmarking-status");
 
 /* calculate bookmark age */
-
 function getAge(date) {
   const seconds = Math.floor(
     (Date.now() - new Date(date).getTime()) / 1000
@@ -387,9 +389,7 @@ async function showBookmarks() {
   }
 }
 
-
-
-/* wikipedia-ing log */
+/* wikipedia log */
 const wikiContainer = document.getElementById("wikipedia-log");
 const wikiStatus = document.getElementById("wikipedia-status");
 
@@ -437,7 +437,44 @@ function showWikipedia() {
   wikiStatus.textContent = `${wikiTitle(items[0])} · ${getAge(items[0].date)}`;
 }
 
+/* drinking log */
+const drinkContainer = document.getElementById("drinking-log");
+const drinkStatus = document.getElementById("drinking-status");
 
+function showDrinking() {
+  const items = [...drinks].sort((a, b) => b.date.localeCompare(a.date));
+
+  if (items.length === 0) {
+    drinkStatus.textContent = "nothing sipped yet";
+    return;
+  }
+
+  items.forEach((entry) => {
+    const item = document.createElement("div");
+    item.className = "bookmark-item";
+
+    const link = document.createElement("a");
+    link.className = "bookmark-link";
+    link.href = entry.maps;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const name = document.createElement("span");
+    name.className = "bookmark-author";
+    name.textContent = `⤷ ${entry.name}`;
+
+    const cafe = document.createElement("span");
+    cafe.className = "bookmark-title";
+    cafe.textContent = entry.cafe;
+
+    link.append(name, cafe);
+    item.append(link);
+    drinkContainer.append(item);
+  });
+
+  const latest = items[0];
+  drinkStatus.textContent = `${latest.name} · ${latest.cafe} · ${getAge(latest.date)}`;
+}
 
 /* on page load */
 showMercury();
@@ -450,6 +487,7 @@ setInterval(updateSpotifyAge, SPOTIFY_REFRESH_INTERVAL);
 showBookmarks();
 setInterval(showBookmarks, 60 * 1000);
 showWikipedia();
+showDrinking();
 nodes.forEach((node) => {
   node.textContent = node.textContent.replace(
     /\{\{\s*(\w+)\s*\}\}/g,
