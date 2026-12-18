@@ -236,8 +236,8 @@ details[open]>.sheet {
     flex-direction: column;
     width: 100%;
     max-width: 33rem;
-    max-height: 40vh;
-    max-height: 40svh;
+    max-height: 50vh;
+    max-height: 50svh;
     margin: 0 auto;
     padding: 0 1rem 1rem;
     background: var(--bg);
