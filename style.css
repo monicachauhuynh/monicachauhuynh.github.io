@@ -2,7 +2,7 @@
     --bg: #fefefe;
     --fg: #202020;
     --muted: #bdbdbd;
-    --size: 10px;
+    --size: 12px;
 }
 
 :root[data-theme="light"] {
@@ -20,6 +20,13 @@ html {
 }
 
 body {
+    margin: 0;
+    padding: 8px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     color: var(--fg);
     font-family: "Archivo Narrow", Times, serif;
     font-weight: 300;
