@@ -2,7 +2,7 @@
     --bg: #fefefe;
     --fg: #202020;
     --muted: #bdbdbd;
-    --size: 12px;
+    --size: 10px;
 }
 
 :root[data-theme="light"] {
@@ -17,13 +17,14 @@
 
 html {
     background: var(--bg);
+    overflow-x: hidden;
 }
 
 body {
     margin: 0;
     padding: 8px;
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -39,6 +40,7 @@ body {
 }
 
 main {
+    width: 100%;
     max-width: 33rem;
     margin: 0 auto;
     padding: 1rem 0rem 1rem;
@@ -106,6 +108,8 @@ ul {
 }
 
 .container img {
+    max-width: 100%;
+    height: auto;
     object-fit: contain;
     display: block;
 }
